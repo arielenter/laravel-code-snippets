@@ -1,0 +1,39 @@
+{
+    "name": "arielenter\/laravel-code-snippets",
+    "description": "Collection of little helpers neither big nor relevant enough to be their own packages.",
+    "version": "1.0.0",
+    "require-dev": {
+        "orchestra\/testbench": "^10.4",
+        "arielenter\/laravel-test-translations": "^1.5"
+    },
+    "license": "GPL-3.0",
+    "autoload": {
+        "psr-4": {
+            "Arielenter\\LaravelCodeSnippets\\": "src\/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests\/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Ariel Del Valle Lozano",
+            "email": "arielmazatlan@gmail.com"
+        }
+    ],
+    "require": {
+        "laravel\/laravel": "^12.4"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Arielenter\\LaravelCodeSnippets\\ServiceProvider"
+            ]
+        }
+    },
+    "suggest": {
+        "arielenter\/laravel-test-translations": "If available, 'createReadmeFromTemplate' will test that all placeholders present in the 'readme' template have been accounted by the replace values given."
+    }
+}
