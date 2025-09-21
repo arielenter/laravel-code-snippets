@@ -77,8 +77,8 @@ class CreateReadmeTest extends ReadmeTestCase
     ): void {
         $localeLinks = $this->getLocaleLinks($this->availableLocales);
 
-        $expected = "[English]('README.md') | [Español]('README.es.md') | "
-            . "[Português]('README.pt.md')";
+        $expected = "[English](README.md) | [Español](README.es.md) | "
+            . "[Português](README.pt.md)";
         $this->assertEquals($localeLinks, $expected);
     }
 
@@ -87,7 +87,7 @@ class CreateReadmeTest extends ReadmeTestCase
     ): void {
         $localeLinks = $this->getLocaleLinks($this->availableLocales, 'es');
 
-        $expected = "[English]('README.md') | [Português]('README.pt.md')";
+        $expected = "[English](README.md) | [Português](README.pt.md)";
         $this->assertEquals($localeLinks, $expected);
     }
 
@@ -98,8 +98,8 @@ class CreateReadmeTest extends ReadmeTestCase
             $this->availableLocales, separator: ' '
         );
 
-        $expected = "[English]('README.md') [Español]('README.es.md') "
-            . "[Português]('README.pt.md')";
+        $expected = "[English](README.md) [Español](README.es.md) "
+            . "[Português](README.pt.md)";
         $this->assertEquals($localeLinks, $expected);        
     }
 

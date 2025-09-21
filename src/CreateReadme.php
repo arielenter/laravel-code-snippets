@@ -130,7 +130,7 @@ trait CreateReadme
             }
             $readmeFile = ($locale == App::currentLocale()) ? 'README.md'
                 : "README.$locale.md";
-            $localeLinks[] = "[$name]('$readmeFile')";
+            $localeLinks[] = "[$name]($readmeFile)";
         }
 
         return implode($separator, $localeLinks);
