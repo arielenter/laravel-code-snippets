@@ -4,16 +4,6 @@
 
 :description
 
-## :class Phpdoc
-
-:phpdoc
-
-### :method insertIntoFile
-
-```php
-:insert_into_file
-```
-
 ## :trait CreateReadme
 
 :create_readme

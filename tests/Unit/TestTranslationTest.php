@@ -21,7 +21,7 @@ class TestTranslationTest extends ReadmeTestCase
     public function passes_if_all_placeholders_are_accounted_for(): void
     {
         $this->createReadmeFromTemplate(
-            self::TEMPLATE_FILE, 'en', self::REPLACE_EXAMPLE
+            self::TEMPLATE_FILE, 'en', null, self::REPLACE_EXAMPLE
         );        
     }
 
@@ -38,7 +38,7 @@ class TestTranslationTest extends ReadmeTestCase
         $template = self::TEMPLATE_FILE;
         $this->assertClosureThrowsAsserionFail(
             fn() => $this->createReadmeFromTemplate(
-                $template, $locale, $replace
+                $template, $locale, null, $replace
             ),
             $this->getErrorMsg(
                 'placeholder_is_missing', [
@@ -65,7 +65,7 @@ class TestTranslationTest extends ReadmeTestCase
         $template = self::TEMPLATE_FILE;
         $this->assertClosureThrowsAsserionFail(
             fn() => $this->createReadmeFromTemplate(
-                $template, $locale, [ 'title' => 'First' ]
+                $template, $locale, null, [ 'title' => 'First' ]
             ),
             $this->getErrorMsg(
                 'placeholders_remain',

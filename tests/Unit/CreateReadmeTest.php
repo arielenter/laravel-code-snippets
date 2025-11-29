@@ -16,24 +16,27 @@ class CreateReadmeTest extends ReadmeTestCase
     {
         $locale = 'xx';
         $this->createReadmeFromTemplate(
-            self::TEMPLATE_FILE, $locale, self::REPLACE_EXAMPLE
+            self::TEMPLATE_FILE, $locale, null, self::REPLACE_EXAMPLE
         );
 
         $this->assertFileContetIsWhatsExpected("README.$locale.md");
     }
 
-    public function assertFileContetIsWhatsExpected(string $file): void
+    public function assertFileContetIsWhatsExpected(
+        string $file, ?array $replace = null, ?int $wrap = null
+    ): void
     {
-        $this->assertStringEqualsFile(
-            $file, __(self::TEMPLATE_CONTENT, self::REPLACE_EXAMPLE)
-        );
+        $replace ??= self::REPLACE_EXAMPLE;
+        $content = __(self::TEMPLATE_CONTENT, $replace);
+        (!is_null($wrap)) && $content = wordwrap($content, $wrap);
+        $this->assertStringEqualsFile($file, $content);
     }
 
     #[Test]
     public function locale_same_as_current_will_create_readme_md(): void
     {
         $this->createReadmeFromTemplate(
-            self::TEMPLATE_FILE, 'en', self::REPLACE_EXAMPLE
+            self::TEMPLATE_FILE, 'en', null, self::REPLACE_EXAMPLE
         );
 
         $this->assertFileContetIsWhatsExpected("README.md");
@@ -44,8 +47,8 @@ class CreateReadmeTest extends ReadmeTestCase
     {
         [ $title, $subtitle, $main ] = array_values(self::REPLACE_EXAMPLE);
         $this->createReadmeFromTemplate(
-            self::TEMPLATE_FILE, 'en', compact('title'), compact('subtitle'),
-            compact('main')
+            self::TEMPLATE_FILE, 'en', null, compact('title'),
+            compact('subtitle'), compact('main')
         );
 
         $this->assertFileContetIsWhatsExpected("README.md");
@@ -58,19 +61,39 @@ class CreateReadmeTest extends ReadmeTestCase
         
         foreach ($examples as $locale => $expectedReadme) {
             $this->createReadmeFromTemplate(
-                self::TEMPLATE_FILE, $locale, self::REPLACE_EXAMPLE
+                self::TEMPLATE_FILE, $locale, null, self::REPLACE_EXAMPLE
             );
             $firstTimestamp = File::lastModified($expectedReadme);
 
             sleep(1);
 
             $this->createReadmeFromTemplate(
-                self::TEMPLATE_FILE, $locale, self::REPLACE_EXAMPLE
+                self::TEMPLATE_FILE, $locale, null, self::REPLACE_EXAMPLE
             );
             $secondTimestamp = File::lastModified($expectedReadme);
             $this->assertEquals($firstTimestamp, $secondTimestamp);
         }
     }
+
+    #[Test]
+    public function a_wordwrap_width_can_be_given(): void
+    {
+        $replace = self::REPLACE_EXAMPLE;
+        $replace['main'] = 'Very ' . str_repeat('long ', 40) . 'text';
+
+        $examples = [ 'en' => 'README.md', 'xx' => 'README.xx.md' ];
+        foreach ($examples as $locale => $expectedReadme) {
+            foreach ([ null, 80 ] as $wrap) {
+                $this->createReadmeFromTemplate(
+                    self::TEMPLATE_FILE, $locale, $wrap, $replace
+                );
+                $this->assertFileContetIsWhatsExpected(
+                    $expectedReadme, $replace, $wrap
+                );
+            }
+        }
+    }
+
 
     #[Test]
     public function get_locale_links_return_links_to_every_available_locale(
@@ -100,7 +123,7 @@ class CreateReadmeTest extends ReadmeTestCase
 
         $expected = "[English](README.md) [Español](README.es.md) "
             . "[Português](README.pt.md)";
-        $this->assertEquals($localeLinks, $expected);        
+        $this->assertEquals($localeLinks, $expected);     
     }
 
 }

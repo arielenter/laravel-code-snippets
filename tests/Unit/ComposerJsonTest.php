@@ -2,7 +2,7 @@
 
 namespace Tests\Unit;
 
-use Arielenter\LaravelCodeSnippets\ComposerJson;
+use Facades\Arielenter\LaravelCodeSnippets\ComposerJson;
 use Arielenter\LaravelCodeSnippets\ServiceProvider;
 use Arielenter\LaravelTestTranslations\TestTranslations;
 use Illuminate\Support\Facades\App;

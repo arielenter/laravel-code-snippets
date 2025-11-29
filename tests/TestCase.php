@@ -4,13 +4,14 @@ namespace Tests;
 
 use Arielenter\LaravelCodeSnippets\ServiceProvider;
 use Arielenter\LaravelTestTranslations\ServiceProvider as TServiceProvider;
+use Arielenter\LaravelPhpdocManagement\ServiceProvider as PServiceProvider;
 use Illuminate\Support\Facades\App;
 use Orchestra\Testbench\TestCase as BaseTestCase;
 
 class TestCase extends BaseTestCase
 {
     public const array CLASSES = [
-        'ComposerJson', 'CreateReadme', 'Phpdoc', 'TestAssertion'
+        'ComposerJson', 'CreateReadme', 'TestAssertion'
     ];
     public const array AVAILABLE_LOCALES = [
         'en' => 'English', 'es' => 'Español'
@@ -24,6 +25,9 @@ class TestCase extends BaseTestCase
     
     protected function getPackageProviders($app): array
     {
-        return [ ServiceProvider::class, TServiceProvider::class ];
+        return [
+            ServiceProvider::class, TServiceProvider::class,
+            PServiceProvider::class
+        ];
     }
 }
